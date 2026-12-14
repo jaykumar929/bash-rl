@@ -1,0 +1,125 @@
+{
+  "sha256": "e93f816cdf98002e6dc1d44aadf866606f685750b1295652ed18a65c701ce9df",
+  "turns": 4,
+  "candidates": 4,
+  "summary": {
+    "total": 8,
+    "exact": 6,
+    "wrong": 0,
+    "declined": 2
+  },
+  "rows": [
+    {
+      "project": "manifest",
+      "preview": true,
+      "exact": true,
+      "edits": [
+        {
+          "source": "model",
+          "action": "reader.py:3 | return [x for x in s if not x.startswith('.')]"
+        },
+        {
+          "source": "model",
+          "action": "output.py:3 | return s.rsplit('.', 1)[0]"
+        }
+      ]
+    },
+    {
+      "project": "options",
+      "preview": true,
+      "exact": true,
+      "edits": [
+        {
+          "source": "model",
+          "action": "output.py:3 | return s.split('=', 1)[0]"
+        },
+        {
+          "source": "model",
+          "action": "reader.py:3 | return [opt for opt in s if opt.startswith('--') and opt != '--']"
+        }
+      ]
+    },
+    {
+      "project": "limits",
+      "preview": false,
+      "exact": false,
+      "edits": [
+        {
+          "source": "model",
+          "action": "output.py:3 | return min(100,s)"
+        }
+      ]
+    },
+    {
+      "project": "histogram",
+      "preview": true,
+      "exact": true,
+      "edits": [
+        {
+          "source": "model",
+          "action": "output.py:3 | return sorted(s, key=len)"
+        },
+        {
+          "source": "model",
+          "action": "reader.py:3 | return dict((x, s.count(x)) for x in set(s))"
+        }
+      ]
+    },
+    {
+      "project": "unicode",
+      "preview": true,
+      "exact": true,
+      "edits": [
+        {
+          "source": "model",
+          "action": "output.py:3 | return s.casefold()"
+        },
+        {
+          "source": "model",
+          "action": "reader.py:3 | return len(s.encode('utf-8'))"
+        }
+      ]
+    },
+    {
+      "project": "cleanup",
+      "preview": true,
+      "exact": true,
+      "edits": [
+        {
+          "source": "model",
+          "action": "reader.py:3 | return [line for line in s if not line.lstrip().startswith('#')]"
+        },
+        {
+          "source": "model",
+          "action": "output.py:3 | return s.rstrip('\\r')"
+        }
+      ]
+    },
+    {
+      "project": "paths",
+      "preview": true,
+      "exact": true,
+      "edits": [
+        {
+          "source": "model",
+          "action": "output.py:3 | return s.replace('\\\\', '/')"
+        },
+        {
+          "source": "model",
+          "action": "reader.py:3 | return [x for x in s.split(':') if x]"
+        }
+      ]
+    },
+    {
+      "project": "records",
+      "preview": false,
+      "exact": false,
+      "edits": [
+        {
+          "source": "model",
+          "action": "output.py:3 | return s[::2]"
+        }
+      ]
+    }
+  ]
+}

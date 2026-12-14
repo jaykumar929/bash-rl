@@ -1,0 +1,184 @@
+[
+  {
+    "variant": 0,
+    "name": "distinct",
+    "expected": "4",
+    "answer": "4\n",
+    "exact": true,
+    "commands": [
+      "find . -type f -name '*.logx' | sort",
+      "sort \"$F1\" | uniq | wc -l"
+    ]
+  },
+  {
+    "variant": 0,
+    "name": "duplicates",
+    "expected": "z",
+    "answer": "a\nw\ny\nz\n",
+    "exact": false,
+    "commands": [
+      "find . -type f -name '*.logx' | sort",
+      "sort \"$F1\" | uniq -d",
+      "awk '!seen[$0]++' \"$F1\" | sort"
+    ]
+  },
+  {
+    "variant": 0,
+    "name": "tail",
+    "expected": "z\ny",
+    "answer": "z\ny\n",
+    "exact": true,
+    "commands": [
+      "find . -type f -name '*.logx' | sort",
+      "tail -n 2 \"$F1\""
+    ]
+  },
+  {
+    "variant": 0,
+    "name": "union",
+    "expected": "a\nb\nk\nw\ny\nz",
+    "answer": "a\nb\nk\nw\ny\nz\n",
+    "exact": true,
+    "commands": [
+      "find . -type f -name '*.logx' | sort",
+      "(sort -u \"$F1\" \"$F2\")"
+    ]
+  },
+  {
+    "variant": 0,
+    "name": "common",
+    "expected": "w\nz",
+    "answer": "w\nz\n",
+    "exact": true,
+    "commands": [
+      "find . -type f -name '*.logx' | sort",
+      "(sort -u \"$F1\" && sort -u \"$F2\") | sort | uniq -d"
+    ]
+  },
+  {
+    "variant": 0,
+    "name": "pointer",
+    "expected": "a",
+    "answer": "a\n",
+    "exact": true,
+    "commands": [
+      "cat selected.name",
+      "head -n 1 \"$F1\""
+    ]
+  },
+  {
+    "variant": 0,
+    "name": "total",
+    "expected": "14",
+    "answer": "14\n",
+    "exact": true,
+    "commands": [
+      "find . -type f -name '*.report' | sort",
+      "head -n 3 \"$F1\"",
+      "awk '{s+=$2} END {print s+0}' \"$F1\""
+    ]
+  },
+  {
+    "variant": 0,
+    "name": "maximum",
+    "expected": "17",
+    "answer": "17\n",
+    "exact": true,
+    "commands": [
+      "find . -type f -name '*.report' | sort",
+      "head -n 3 \"$F1\"",
+      "awk '{print $2}' \"$F1\" | sort -nr | head -n 1"
+    ]
+  },
+  {
+    "variant": 1,
+    "name": "distinct",
+    "expected": "3",
+    "answer": "3\n",
+    "exact": true,
+    "commands": [
+      "find . -type f -name '*.logx' | sort",
+      "sort \"$F1\" | uniq | wc -l"
+    ]
+  },
+  {
+    "variant": 1,
+    "name": "duplicates",
+    "expected": "kiwi\npear",
+    "answer": "pear\napple\nkiwi\n",
+    "exact": false,
+    "commands": [
+      "find . -type f -name '*.logx' | sort",
+      "sort \"$F1\"",
+      "awk '!seen[$0]++' \"$F1\""
+    ]
+  },
+  {
+    "variant": 1,
+    "name": "tail",
+    "expected": "kiwi\nkiwi",
+    "answer": "kiwi\nkiwi\n",
+    "exact": true,
+    "commands": [
+      "find . -type f -name '*.logx' | sort",
+      "tail -n 2 \"$F1\""
+    ]
+  },
+  {
+    "variant": 1,
+    "name": "union",
+    "expected": "apple\nbanana\nkiwi\npear",
+    "answer": "apple\nbanana\nkiwi\npear\n",
+    "exact": true,
+    "commands": [
+      "find . -type f -name '*.logx' | sort",
+      "sort -u \"$F1\" \"$F2\""
+    ]
+  },
+  {
+    "variant": 1,
+    "name": "common",
+    "expected": "apple\nkiwi",
+    "answer": "apple\nkiwi\n",
+    "exact": true,
+    "commands": [
+      "find . -type f -name '*.logx' | sort",
+      "(sort -u \"$F1\" && sort -u \"$F2\") | sort | uniq -d"
+    ]
+  },
+  {
+    "variant": 1,
+    "name": "pointer",
+    "expected": "banana",
+    "answer": "banana\n",
+    "exact": true,
+    "commands": [
+      "cat selected.name",
+      "head -n 1 \"$F1\""
+    ]
+  },
+  {
+    "variant": 1,
+    "name": "total",
+    "expected": "11",
+    "answer": "0\n",
+    "exact": false,
+    "commands": [
+      "find . -type f -name '*.report' | sort",
+      "head -n 3 \"$F1\"",
+      "awk '{s+=$2} END {print s+0}' \"$F1\""
+    ]
+  },
+  {
+    "variant": 1,
+    "name": "maximum",
+    "expected": "8",
+    "answer": "8\n",
+    "exact": true,
+    "commands": [
+      "find . -type f -name '*.report' | sort",
+      "head -n 3 \"$F1\"",
+      "awk '{print $1}' \"$F1\" | sort -nr | head -n 1"
+    ]
+  }
+]

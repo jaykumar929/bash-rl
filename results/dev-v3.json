@@ -1,0 +1,73 @@
+{
+  "sha256": "f21d90414af9200710e1c023c77b9c44e4e1ddb787cfbef46f53029e5dcd116f",
+  "turns": 4,
+  "candidates": 4,
+  "summary": {
+    "total": 4,
+    "exact": 4,
+    "wrong": 0,
+    "declined": 0
+  },
+  "rows": [
+    {
+      "project": "labels",
+      "preview": true,
+      "exact": true,
+      "edits": [
+        {
+          "source": "model",
+          "action": "reader.py:3 | return s.strip()"
+        },
+        {
+          "source": "model",
+          "action": "output.py:3 | return list(dict.fromkeys(s))"
+        }
+      ]
+    },
+    {
+      "project": "logfiles",
+      "preview": true,
+      "exact": true,
+      "edits": [
+        {
+          "source": "model",
+          "action": "output.py:3 | return s.rsplit('/', 1)[-1]"
+        },
+        {
+          "source": "model",
+          "action": "reader.py:3 | return [x for x in s if x.endswith('.log')]"
+        }
+      ]
+    },
+    {
+      "project": "quota",
+      "preview": true,
+      "exact": true,
+      "edits": [
+        {
+          "source": "model",
+          "action": "output.py:3 | if not s:\n    return None\nreturn s[0]"
+        },
+        {
+          "source": "model",
+          "action": "reader.py:3 | if s < 0:\n    raise ValueError\nreturn s"
+        }
+      ]
+    },
+    {
+      "project": "order",
+      "preview": true,
+      "exact": true,
+      "edits": [
+        {
+          "source": "model",
+          "action": "output.py:3 | return s[:2]"
+        },
+        {
+          "source": "model",
+          "action": "reader.py:3 | return sorted(s, key=lambda x: int(x))"
+        }
+      ]
+    }
+  ]
+}

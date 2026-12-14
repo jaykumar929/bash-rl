@@ -1,0 +1,65 @@
+{
+  "sha256": "e93f816cdf98002e6dc1d44aadf866606f685750b1295652ed18a65c701ce9df",
+  "turns": 4,
+  "candidates": 4,
+  "summary": {
+    "total": 4,
+    "exact": 2,
+    "wrong": 0,
+    "declined": 2
+  },
+  "rows": [
+    {
+      "project": "labels",
+      "preview": true,
+      "exact": true,
+      "edits": [
+        {
+          "source": "model",
+          "action": "reader.py:3 | return s.strip()"
+        },
+        {
+          "source": "model",
+          "action": "output.py:3 | return list(dict.fromkeys(s))"
+        }
+      ]
+    },
+    {
+      "project": "logfiles",
+      "preview": true,
+      "exact": true,
+      "edits": [
+        {
+          "source": "model",
+          "action": "output.py:3 | return s.rsplit('/', 1)[-1]"
+        },
+        {
+          "source": "model",
+          "action": "reader.py:3 | return [x for x in s if x.endswith('.log')]"
+        }
+      ]
+    },
+    {
+      "project": "quota",
+      "preview": false,
+      "exact": false,
+      "edits": [
+        {
+          "source": "model",
+          "action": "output.py:3 | return s[0] if s else None"
+        }
+      ]
+    },
+    {
+      "project": "order",
+      "preview": false,
+      "exact": false,
+      "edits": [
+        {
+          "source": "model",
+          "action": "output.py:3 | return s[:2]"
+        }
+      ]
+    }
+  ]
+}
